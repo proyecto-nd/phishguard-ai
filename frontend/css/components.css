@@ -1,0 +1,740 @@
+/* ============================================================
+   PHISHGUARD AI — COMPONENTES REUTILIZABLES (Fase 1)
+   Piezas usadas en más de una pantalla: navbar, botones, badges,
+   tarjetas, campos de formulario, tabla, barra de progreso,
+   lista de indicadores, caja de alerta/recomendación, sliders.
+   ============================================================ */
+
+/* ---------------------------------------------------------
+   Botones
+   --------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast),
+    border-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-primary {
+  background-color: var(--color-brand);
+  color: var(--color-text-on-brand);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-brand-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-brand);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Botón solo-ícono (ver / descargar en la tabla de historial) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text-primary);
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------------------------------------------------------
+   Tarjeta base
+   --------------------------------------------------------- */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+}
+
+.card-header svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-brand);
+}
+
+/* ---------------------------------------------------------
+   Navbar (compartida por Inicio, Historial y Ajustes)
+   --------------------------------------------------------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-navbar);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-brand);
+  color: var(--color-text-on-brand);
+  flex-shrink: 0;
+}
+
+.navbar-logo svg {
+  width: 20px;
+  height: 20px;
+}
+
+.navbar-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.navbar-title span {
+  color: var(--color-brand);
+}
+
+.navbar-subtitle {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.nav-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nav-link:hover {
+  color: var(--color-text-primary);
+}
+
+.nav-link.active {
+  color: var(--color-brand);
+  background-color: var(--color-risk-low-bg);
+  background-color: rgba(47, 111, 237, 0.12);
+}
+
+/* ---------------------------------------------------------
+   Badge de nivel de riesgo
+   --------------------------------------------------------- */
+.badge-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-risk--high {
+  background-color: var(--color-risk-high-bg);
+  color: var(--color-risk-high);
+}
+
+.badge-risk--medium {
+  background-color: var(--color-risk-medium-bg);
+  color: var(--color-risk-medium);
+}
+
+.badge-risk--low {
+  background-color: var(--color-risk-low-bg);
+  color: var(--color-risk-low);
+}
+
+/* Píldora de estado del sistema (footer del analizador) */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-success);
+}
+
+/* ---------------------------------------------------------
+   Campos de formulario
+   --------------------------------------------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.field label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.field label svg {
+  width: 14px;
+  height: 14px;
+}
+
+.field input,
+.field textarea {
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  color: var(--color-text-primary);
+  width: 100%;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.5;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--color-brand);
+}
+
+.field-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* ---------------------------------------------------------
+   Barra de progreso (porcentaje de amenaza)
+   --------------------------------------------------------- */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--color-surface-alt);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width var(--transition-base);
+}
+
+.progress-bar-fill--high {
+  background-color: var(--color-risk-high);
+}
+
+.progress-bar-fill--medium {
+  background-color: var(--color-risk-medium);
+}
+
+.progress-bar-fill--low {
+  background-color: var(--color-risk-low);
+}
+
+/* ---------------------------------------------------------
+   Lista de indicadores detectados
+   --------------------------------------------------------- */
+.indicator-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.indicator-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.indicator-item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-risk-medium);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ---------------------------------------------------------
+   Caja de alerta / recomendación
+   --------------------------------------------------------- */
+.alert-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.alert-box svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.alert-box--success {
+  background-color: var(--color-risk-low-bg);
+  color: var(--color-text-primary);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.alert-box--success svg {
+  color: var(--color-success);
+}
+
+.alert-box--danger {
+  background-color: var(--color-risk-high-bg);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.alert-box--danger svg {
+  color: var(--color-risk-high);
+}
+
+/* ---------------------------------------------------------
+   Tabla (Historial)
+   --------------------------------------------------------- */
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.data-table thead {
+  background-color: var(--color-surface-alt);
+}
+
+.data-table th {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--color-surface-alt);
+}
+
+.cell-actions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.cell-percent--high { color: var(--color-risk-high); font-weight: var(--font-weight-medium); }
+.cell-percent--medium { color: var(--color-risk-medium); font-weight: var(--font-weight-medium); }
+.cell-percent--low { color: var(--color-risk-low); font-weight: var(--font-weight-medium); }
+
+/* ---------------------------------------------------------
+   Sliders de sensibilidad (Ajustes)
+   --------------------------------------------------------- */
+.slider-group {
+  margin-bottom: var(--space-5);
+}
+
+.slider-group:last-child {
+  margin-bottom: 0;
+}
+
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-2);
+}
+
+.slider-label-row .range-value {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-surface-alt);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid var(--color-bg);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid var(--color-bg);
+}
+
+.slider-low::-webkit-slider-thumb,
+.slider-low::-moz-range-thumb { background-color: var(--color-risk-low); }
+.slider-medium::-webkit-slider-thumb,
+.slider-medium::-moz-range-thumb { background-color: var(--color-risk-medium); }
+.slider-high::-webkit-slider-thumb,
+.slider-high::-moz-range-thumb { background-color: var(--color-risk-high); }
+
+/* ---------------------------------------------------------
+   Empty state (historial sin resultados / sin filas)
+   --------------------------------------------------------- */
+.empty-state {
+  text-align: center;
+  padding: var(--space-7) var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.empty-state svg {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto var(--space-3);
+  color: var(--color-text-muted);
+}
+
+/* ---------------------------------------------------------
+   Alerta de advertencia (riesgo medio) — Fase 2
+   --------------------------------------------------------- */
+.alert-box--warning {
+  background-color: var(--color-risk-medium-bg);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.alert-box--warning svg {
+  color: var(--color-warning);
+}
+
+/* ---------------------------------------------------------
+   Panel resultado — placeholder y estado de carga — Fase 2
+   --------------------------------------------------------- */
+.result-placeholder {
+  text-align: center;
+  padding: var(--space-7) var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.result-placeholder svg {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto var(--space-3);
+  color: var(--color-border);
+}
+
+.result-placeholder p {
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.result-loading {
+  text-align: center;
+  padding: var(--space-7) var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.result-loading p {
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-3);
+}
+
+.result-loading .loading-sub {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+/* Spinner animado */
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-brand);
+  border-radius: 50%;
+  animation: pg-spin 700ms linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes pg-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Icono dinámico dentro del status header del resultado */
+.icon-slot {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.icon-slot svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------------------------------------------------------
+   Errores de campo de formulario — Fase 2
+   --------------------------------------------------------- */
+.field--error input,
+.field--error textarea,
+.field--error select {
+  border-color: var(--color-danger) !important;
+}
+
+.field-error {
+  font-size: var(--font-size-xs);
+  color: var(--color-danger);
+}
+
+/* ---------------------------------------------------------
+   Toast de notificación — Fase 2
+   --------------------------------------------------------- */
+.toast {
+  position: fixed;
+  bottom: var(--space-5);
+  right: var(--space-5);
+  z-index: var(--z-toast);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  max-width: 340px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast--info    { background: var(--color-surface-alt); color: var(--color-text-primary); border: 1px solid var(--color-brand); }
+.toast--success { background: var(--color-risk-low-bg); color: var(--color-risk-low); border: 1px solid rgba(34,197,94,.3); }
+.toast--warning { background: var(--color-risk-medium-bg); color: var(--color-risk-medium); border: 1px solid rgba(234,179,8,.3); }
+.toast--danger  { background: var(--color-risk-high-bg); color: var(--color-risk-high); border: 1px solid rgba(239,68,68,.3); }
+
+/* ---------------------------------------------------------
+   Modal de detalle (Historial) — Fase 2
+   --------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.modal-backdrop[hidden] { display: none; }
+
+.modal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  max-width: 580px;
+  width: 100%;
+  max-height: 82vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-modal);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  background: var(--color-surface);
+  z-index: 1;
+}
+
+.modal-header h2 {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.modal-body {
+  padding: var(--space-5);
+}
+
+.modal-field {
+  margin-bottom: var(--space-4);
+}
+
+.modal-field:last-child {
+  margin-bottom: 0;
+}
+
+.modal-label {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.modal-value {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   Navbar — sesión de usuario (Fase 5)
+   Inyectado dinámicamente por api-client.js en páginas protegidas
+   --------------------------------------------------------- */
+.navbar-session {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: var(--space-4);
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--color-border);
+}
+
+.navbar-username {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+              background-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-logout:hover {
+  color: var(--color-risk-high);
+  border-color: var(--color-risk-high);
+  background-color: rgba(239, 68, 68, 0.06);
+}

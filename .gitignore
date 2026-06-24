@@ -1,0 +1,36 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+*.db
+*.sqlite3
+
+# Alembic (se versiona la carpeta, no los artefactos temporales)
+backend/alembic/__pycache__/
+
+# Node (por si en el futuro se usa alguna herramienta de build)
+node_modules/
+
+# Sistema operativo / Editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Backups locales de prueba
+backups/
+*.bak
+
+# Reportes generados localmente
+*.xlsx
+
+# Claude Code (archivos de uso de la herramienta — no se publican)
+.claude/
+CLAUDE.md

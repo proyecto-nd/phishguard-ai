@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historial · PhishGuard AI</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ===== Navbar ===== -->
+    <header class="navbar">
+      <div class="navbar-brand">
+        <span class="navbar-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="navbar-title">PHISH<span>GUARD</span> AI</div>
+          <div class="navbar-subtitle">Detector Inteligente de Correos Phishing</div>
+        </div>
+      </div>
+      <nav class="navbar-nav">
+        <a href="inicio.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></svg>
+          Inicio
+        </a>
+        <a href="historial.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Historial
+        </a>
+        <a href="ajustes.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg>
+          Ajustes
+        </a>
+      </nav>
+    </header>
+
+    <main class="page-container">
+      <div class="page-header">
+        <h1>Historial de Análisis</h1>
+        <p>Consulte, filtre y descargue los análisis de correos realizados anteriormente.</p>
+      </div>
+
+      <!-- Sin permiso: visible solo para rol "usuario" (lo activa historial.js) -->
+      <div id="historial-noperm" class="empty-state" hidden style="margin-top: var(--space-5);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <p>No tiene permisos para consultar el historial.<br />Esta función está disponible para Analistas y Administradores.</p>
+      </div>
+
+      <!-- Contenido principal: historial.js lo oculta si el rol es "usuario" -->
+      <div id="historial-content">
+
+        <section class="card" style="margin-top: var(--space-5);">
+
+          <!-- ===== Barra de exportación ===== -->
+          <div style="display: flex; justify-content: flex-end; gap: var(--space-3); margin-bottom: var(--space-4);">
+            <button type="button" class="btn btn-secondary" id="btn-export-excel" style="display:inline-flex;align-items:center;gap:var(--space-2);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>
+              Exportar Excel
+            </button>
+          </div>
+
+          <!-- ===== Filtros ===== -->
+          <div class="filters-bar">
+            <input type="date" id="filtro-desde" aria-label="Fecha desde" />
+            <span style="color: var(--color-text-muted);">→</span>
+            <input type="date" id="filtro-hasta" aria-label="Fecha hasta" />
+
+            <select id="filtro-riesgo" aria-label="Filtrar por nivel de riesgo">
+              <option value="todos">Riesgo: Todos</option>
+              <option value="alto">Alto</option>
+              <option value="medio">Medio</option>
+              <option value="bajo">Bajo</option>
+            </select>
+
+            <div class="search-field">
+              <input type="search" id="filtro-remitente" placeholder="Buscar por remitente..." />
+            </div>
+
+            <!-- Solo visible para admin/analista — historial.js lo activa -->
+            <div id="wrap-filtro-usuario" hidden>
+              <select id="filtro-usuario" aria-label="Filtrar por usuario" style="background:var(--color-surface-alt);border:1px solid var(--color-border);border-radius:var(--radius-sm);color:var(--color-text);padding:var(--space-2) var(--space-3);font-size:var(--font-size-sm);">
+                <option value="">Usuario: Todos</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ===== Tabla (datos inyectados por historial.js) ===== -->
+          <div class="table-wrapper">
+            <!-- Estado de carga -->
+            <div id="history-loading" style="text-align:center;padding:var(--space-6);" hidden>
+              <div class="spinner"></div>
+              <p style="margin-top:var(--space-3);color:var(--color-text-muted);font-size:var(--font-size-sm);">Cargando historial…</p>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Fecha y Hora</th>
+                  <th>Remitente Analizado</th>
+                  <th>Nivel de Riesgo</th>
+                  <th>% de Amenaza</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+            <!-- Estado vacío: visible cuando los filtros no arrojan resultados -->
+            <div id="empty-state" class="empty-state" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <p>No se encontraron análisis con los filtros seleccionados.</p>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /historial-content -->
+    </main>
+  </div>
+
+  <!-- Modal de detalle de análisis -->
+  <div id="detail-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Detalle del Análisis</h2>
+        <button class="icon-btn" id="btn-close-modal" aria-label="Cerrar modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- jsPDF via CDN para descarga de reportes PDF individuales -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/historial.js"></script>
+</body>
+</html>

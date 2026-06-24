@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajustes · PhishGuard AI</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <style>
+    /* Secciones exclusivas de admin: ocultas en CSS para que funcione aunque el JS esté cacheado */
+    .pg-admin-only { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ===== Navbar ===== -->
+    <header class="navbar">
+      <div class="navbar-brand">
+        <span class="navbar-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="navbar-title">PHISH<span>GUARD</span> AI</div>
+          <div class="navbar-subtitle">Detector Inteligente de Correos Phishing</div>
+        </div>
+      </div>
+      <nav class="navbar-nav">
+        <a href="inicio.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></svg>
+          Inicio
+        </a>
+        <a href="historial.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Historial
+        </a>
+        <a href="ajustes.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg>
+          Ajustes
+        </a>
+      </nav>
+    </header>
+
+    <main class="page-container">
+      <div class="page-header">
+        <h1>Ajustes del Sistema</h1>
+        <p>Configure la conexión con el motor de inteligencia artificial y los umbrales de riesgo. Solo disponible para Administrador.</p>
+      </div>
+
+      <div class="settings-grid pg-admin-only" id="admin-settings-grid">
+
+        <!-- ===== Conexión del motor de IA ===== -->
+        <section class="card">
+          <div class="card-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>
+            Conexión del Motor de IA
+          </div>
+
+          <!-- Valores actualmente en uso -->
+          <div style="background:var(--color-surface-alt);border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:var(--space-3);margin-bottom:var(--space-4);font-size:var(--font-size-sm);">
+            <div style="display:flex;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-2);">
+              <span style="color:var(--color-text-muted);">Modelo en uso</span>
+              <strong id="ai-current-model" style="font-family:monospace;">—</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:var(--space-3);">
+              <span style="color:var(--color-text-muted);">API Key</span>
+              <strong id="ai-current-key" style="font-family:monospace;">—</strong>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ai-model">Modelo de IA</label>
+            <select id="ai-model" name="ai-model" style="background:var(--color-surface-alt);border:1px solid var(--color-border);border-radius:var(--radius-sm);color:var(--color-text);padding:var(--space-2) var(--space-3);width:100%;font-size:var(--font-size-sm);">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (recomendado)</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="ai-key">API Key de Gemini</label>
+            <input type="password" id="ai-key" name="ai-key" placeholder="Dejar en blanco para no modificarla" autocomplete="off" />
+          </div>
+
+          <div style="margin-top: var(--space-2);">
+            <button type="button" class="btn btn-primary" id="btn-guardar-ia">
+              Guardar
+            </button>
+          </div>
+          <div id="conexion-status" style="margin-top: var(--space-3); font-size: var(--font-size-sm); display: none;"></div>
+        </section>
+
+        <!-- ===== Sensibilidad de riesgo ===== -->
+        <section class="card">
+          <div class="card-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg>
+            Sensibilidad de Riesgo
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span>Riesgo Bajo (máx.)</span>
+              <span class="range-value" id="lbl-low">39%</span>
+            </div>
+            <input type="range" id="slider-low" class="slider-low" min="1" max="49" value="39" aria-label="Umbral máximo de riesgo bajo" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span>Riesgo Medio (máx.)</span>
+              <span class="range-value" id="lbl-medium">74%</span>
+            </div>
+            <input type="range" id="slider-medium" class="slider-medium" min="50" max="89" value="74" aria-label="Umbral máximo de riesgo medio" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span>Riesgo Alto (mín.)</span>
+              <span class="range-value" id="lbl-high">75%</span>
+            </div>
+            <input type="range" id="slider-high" class="slider-high" min="51" max="90" value="75" aria-label="Umbral mínimo de riesgo alto" />
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btn-guardar-sensibilidad" style="margin-top: var(--space-3);">
+            Guardar sensibilidad
+          </button>
+        </section>
+      </div>
+
+      <!-- ===== Gestión de Usuarios (solo admin) — activada por ajustes.js ===== -->
+      <section class="card pg-admin-only" id="users-section" style="margin-top: var(--space-5);">
+        <div class="card-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Gestión de Usuarios
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-bottom:var(--space-4);">
+          <button type="button" class="btn btn-primary" id="btn-nuevo-usuario">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Nuevo Usuario
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <div id="users-loading" style="text-align:center;padding:var(--space-5);" hidden>
+            <div class="spinner"></div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+          <div id="users-empty" class="empty-state" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <p>No hay usuarios registrados.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Bitácora de Auditoría (admin/analista) — activada por ajustes.js ===== -->
+      <section class="card" id="audit-section" hidden style="margin-top: var(--space-5);">
+        <div class="card-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path><path d="M10 9H8"></path></svg>
+          Bitácora de Auditoría
+        </div>
+
+        <!-- Filtros y acciones -->
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);margin-bottom:var(--space-4);align-items:center;">
+          <select id="audit-filtro-usuario" style="background:var(--color-surface-alt);border:1px solid var(--color-border);border-radius:var(--radius-sm);color:var(--color-text);padding:var(--space-2) var(--space-3);font-size:var(--font-size-sm);min-width:160px;">
+            <option value="">Usuario: Todos</option>
+          </select>
+          <select id="audit-filtro-resultado" style="background:var(--color-surface-alt);border:1px solid var(--color-border);border-radius:var(--radius-sm);color:var(--color-text);padding:var(--space-2) var(--space-3);font-size:var(--font-size-sm);">
+            <option value="">Resultado: Todos</option>
+            <option value="success">Exitosos</option>
+            <option value="failure">Fallidos</option>
+          </select>
+          <input type="text" id="audit-filtro-accion" placeholder="Filtrar por acción…" style="background:var(--color-surface-alt);border:1px solid var(--color-border);border-radius:var(--radius-sm);color:var(--color-text);padding:var(--space-2) var(--space-3);font-size:var(--font-size-sm);min-width:180px;" />
+          <button type="button" class="btn btn-secondary" id="btn-audit-refresh" style="display:inline-flex;align-items:center;gap:var(--space-2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 21h5v-5"></path></svg>
+            Actualizar
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-audit-excel" style="display:inline-flex;align-items:center;gap:var(--space-2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path></svg>
+            Exportar Excel
+          </button>
+          <span id="audit-count" style="margin-left:auto;font-size:var(--font-size-sm);color:var(--color-text-muted);"></span>
+        </div>
+
+        <!-- Tabla de bitácora -->
+        <div class="table-wrapper">
+          <div id="audit-loading" style="text-align:center;padding:var(--space-5);" hidden>
+            <div class="spinner"></div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Usuario</th>
+                <th>Acción</th>
+                <th>Resultado</th>
+                <th>IP</th>
+                <th>Detalle</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+          <div id="audit-empty" class="empty-state" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <p>No se encontraron registros en la bitácora.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal: crear / editar usuario -->
+  <div id="user-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-6);width:min(480px,92vw);max-height:90vh;overflow-y:auto;">
+      <h2 id="user-modal-title" style="margin:0 0 var(--space-5);font-size:var(--font-size-lg);">Nuevo Usuario</h2>
+      <form id="user-form" novalidate>
+        <div class="field">
+          <label for="u-nombre">Nombre completo</label>
+          <input type="text" id="u-nombre" autocomplete="off" required />
+        </div>
+        <div class="field">
+          <label for="u-correo">Correo electrónico</label>
+          <input type="email" id="u-correo" autocomplete="off" required />
+        </div>
+        <div class="field" id="u-password-wrap">
+          <label for="u-password">Contraseña</label>
+          <input type="password" id="u-password" autocomplete="new-password" />
+          <small id="u-password-hint" style="color:var(--color-text-muted);font-size:var(--font-size-xs);display:none;">Dejar en blanco para no modificar.</small>
+        </div>
+        <div class="field">
+          <label for="u-rol">Rol</label>
+          <select id="u-rol" style="background:var(--color-surface-alt);border:1px solid var(--color-border);border-radius:var(--radius-sm);color:var(--color-text);padding:var(--space-2) var(--space-3);width:100%;font-size:var(--font-size-sm);">
+            <option value="usuario">Usuario</option>
+            <option value="analista">Analista</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <div id="user-form-error" style="display:none;margin-top:var(--space-3);padding:var(--space-3);background:rgba(239,68,68,0.1);border-radius:var(--radius-sm);color:var(--color-risk-high);font-size:var(--font-size-sm);"></div>
+        <div style="display:flex;gap:var(--space-3);margin-top:var(--space-5);">
+          <button type="submit" class="btn btn-primary" id="btn-user-save">Guardar</button>
+          <button type="button" class="btn btn-secondary" id="btn-user-cancel">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api-client.js?v=4"></script>
+  <script src="../js/ajustes.js?v=4"></script>
+</body>
+</html>

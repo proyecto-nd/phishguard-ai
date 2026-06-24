@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Cuenta · PhishGuard AI</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ===== Navbar ===== -->
+    <header class="navbar">
+      <div class="navbar-brand">
+        <span class="navbar-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="navbar-title">PHISH<span>GUARD</span> AI</div>
+          <div class="navbar-subtitle">Detector Inteligente de Correos Phishing</div>
+        </div>
+      </div>
+      <nav class="navbar-nav">
+        <a href="inicio.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></svg>
+          Inicio
+        </a>
+        <a href="historial.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Historial
+        </a>
+        <a href="ajustes.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg>
+          Ajustes
+        </a>
+        <a href="cuenta.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Mi Cuenta
+        </a>
+      </nav>
+    </header>
+
+    <main class="page-container" style="max-width:720px;">
+      <div class="page-header">
+        <h1>Mi Cuenta</h1>
+        <p>Administra tu información personal y credenciales de acceso.</p>
+      </div>
+
+      <!-- ===== Datos personales ===== -->
+      <section class="card" style="margin-bottom:var(--space-5);">
+        <div class="card-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Datos Personales
+        </div>
+
+        <form id="form-perfil" novalidate>
+          <div class="field">
+            <label for="p-nombre">Nombre completo</label>
+            <input type="text" id="p-nombre" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="p-correo">Correo electrónico</label>
+            <input type="email" id="p-correo" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label>Rol</label>
+            <div id="p-rol-badge" style="margin-top:var(--space-1);"></div>
+          </div>
+          <div class="field">
+            <label>Miembro desde</label>
+            <p id="p-desde" style="margin:0;font-size:var(--font-size-sm);color:var(--color-text-muted);"></p>
+          </div>
+          <div id="perfil-error" style="display:none;margin-top:var(--space-3);padding:var(--space-3);background:rgba(239,68,68,0.1);border-radius:var(--radius-sm);color:var(--color-risk-high);font-size:var(--font-size-sm);"></div>
+          <div id="perfil-ok" style="display:none;margin-top:var(--space-3);padding:var(--space-3);background:rgba(34,197,94,0.1);border-radius:var(--radius-sm);color:var(--color-risk-low);font-size:var(--font-size-sm);"></div>
+          <button type="submit" class="btn btn-primary" id="btn-guardar-perfil" style="margin-top:var(--space-4);">
+            Guardar cambios
+          </button>
+        </form>
+      </section>
+
+      <!-- ===== Cambiar contraseña ===== -->
+      <section class="card">
+        <div class="card-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          Cambiar Contraseña
+        </div>
+
+        <form id="form-password" novalidate>
+          <div class="field">
+            <label for="pw-actual">Contraseña actual</label>
+            <input type="password" id="pw-actual" autocomplete="current-password" required />
+          </div>
+          <div class="field">
+            <label for="pw-nueva">Nueva contraseña</label>
+            <input type="password" id="pw-nueva" autocomplete="new-password" required />
+            <small style="color:var(--color-text-muted);font-size:var(--font-size-xs);">Mínimo 8 caracteres, una mayúscula, una minúscula, un número y un carácter especial.</small>
+          </div>
+          <div class="field">
+            <label for="pw-confirmar">Confirmar nueva contraseña</label>
+            <input type="password" id="pw-confirmar" autocomplete="new-password" required />
+          </div>
+          <div id="password-error" style="display:none;margin-top:var(--space-3);padding:var(--space-3);background:rgba(239,68,68,0.1);border-radius:var(--radius-sm);color:var(--color-risk-high);font-size:var(--font-size-sm);"></div>
+          <div id="password-ok" style="display:none;margin-top:var(--space-3);padding:var(--space-3);background:rgba(34,197,94,0.1);border-radius:var(--radius-sm);color:var(--color-risk-low);font-size:var(--font-size-sm);"></div>
+          <button type="submit" class="btn btn-primary" id="btn-guardar-password" style="margin-top:var(--space-4);">
+            Cambiar contraseña
+          </button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../js/api-client.js"></script>
+  <script src="../js/cuenta.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión · PhishGuard AI</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <main class="login-screen">
+    <div class="login-card card">
+      <div class="login-header">
+        <span class="navbar-logo">
+          <!-- icono escudo -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"></path>
+          </svg>
+        </span>
+        <div>
+          <h1>PHISH<span style="color: var(--color-brand);">GUARD</span> AI</h1>
+          <p>Detector Inteligente de Correos Phishing</p>
+        </div>
+      </div>
+
+      <!-- Mensaje de error de autenticación: oculto por defecto, lo activa la Fase 2/5 -->
+      <div class="login-error" id="login-error">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>Credenciales incorrectas. Le quedan 2 intentos.</span>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 6-10 7L2 6"></path>
+            </svg>
+            Correo institucional
+          </label>
+          <input type="email" id="email" name="email" placeholder="nombre.apellido@institucion.edu.ec" required autocomplete="username" />
+        </div>
+
+        <div class="field">
+          <label for="password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Contraseña
+          </label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">
+          Iniciar sesión
+        </button>
+      </form>
+
+      <p class="login-footer">
+        Acceso exclusivo para personal autorizado de la institución.<br />
+        Su sesión se cerrará automáticamente tras 15 minutos de inactividad.
+      </p>
+    </div>
+  </main>
+
+  <!-- Fase 5: cliente HTTP con JWT; auth.js usa la API real -->
+  <script src="js/api-client.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
